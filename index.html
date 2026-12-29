@@ -8,8 +8,8 @@
   <title>Для Насти · Северная почта</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23dd4531' d='M16 30C-16 9 9-6 16 7C26-6 46 10 16 30'/%3E%3C/svg%3E">
   <link rel="preload" href="art/post.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="winter.css">
-  <script defer src="letter.js"></script>
+  <link rel="stylesheet" href="winter.css?v=2">
+  <script defer src="letter.js?v=2"></script>
 </head>
 <body>
   <main>
@@ -48,7 +48,7 @@
       <button id="close" aria-label="Закрыть письмо" autofocus>
         <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 3l14 14m0-14L3 17"/></svg>
       </button>
-      <svg class="stamp" viewBox="0 0 170 98" aria-hidden="true">
+      <section id="message"><svg class="stamp" viewBox="0 0 170 98" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="1.7">
           <circle cx="119" cy="49" r="44"/><circle cx="119" cy="49" r="39"/>
           <path d="M80 38h78M80 60h78M5 31c28-16 42 12 70-2M5 42c28-16 42 12 70-2M5 53c28-16 42 12 70-2M5 64c28-16 42 12 70-2"/>
@@ -59,12 +59,70 @@
           <path d="m119 64 2 6 6 1-5 4 2 6-5-4-5 4 2-6-5-4 6-1z"/>
         </g>
       </svg>
-      <h2 id="dear">Настюш,</h2>
-      <p>я бы сейчас прижался к тебе щекой и тихонько спросил, что ты загадала под бой курантов.</p>
-      <p>А я вот своё желание выдам. Хочу, чтобы в этом году мы почаще шли домой длинной дорогой. Просто чтобы ещё немного подержать тебя за руку.</p>
-      <p>Кое-что для тебя ещё в пути. Так что ёлку пока не разбирай!</p>
-      <div class="sign">Люблю тебя <svg viewBox="0 0 50 42" width="34" height="29" aria-hidden="true"><path d="M15 38C-7-10 15-3 19 18C32-9 54 1 43 14Q34 25 12 39" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none"/></svg></div>
+      <h2 id="dear" tabindex="-1">Настюша,</h2>
+      <p>спасибо тебе за то, что ты у меня есть. Я очень тебя люблю и надеюсь, что каждый Новый год мы будем встречать вместе.</p>
+      <p>Мне так нравится говорить, что мы с тобой котики. Надеюсь, где‑то есть параллельная вселенная, в которой мы и правда два котика и живём вместе до конца своих дней.</p>
+      <p>Кое-какие подарки для тебя ещё в пути. Совсем скоро ты их получишь!</p>
+      <button class="ink" id="start">Давай посмотрим, что это&nbsp;→</button>
+      </section>
+      <section id="parcel" hidden>
+        <div class="count"></div>
+        <section class="gift" hidden>
+          <h2 tabindex="-1" id="love">Моя безграничная<br>любовь</h2>
+          <div class="drawing infinity" role="img" aria-label="Вязаное сердечко с ниткой в форме знака бесконечности"></div>
+          <p>Она твоя. В этой вселенной<br>и во всех остальных.</p>
+        </section>
+        <section class="gift" hidden>
+          <h2 tabindex="-1" id="hug">Обнимашки</h2>
+          <div class="drawing hugs" role="img" aria-label="Белый и чёрный котики крепко обнимаются, прижавшись щёчками"></div>
+          <p>Вот так крепко. А если скажешь «ещё пять минуточек», я даже на часы не посмотрю.</p>
+        </section>
+        <section class="gift" hidden>
+          <h2 tabindex="-1" id="kiss">Поцелуй</h2>
+          <div class="drawing kiss" role="img" aria-label="Два котика в тёплых шарфиках целуются"></div>
+          <p>Один в носик. И ещё один туда, куда ты сама захочешь.</p>
+        </section>
+        <section class="gift" hidden>
+          <h2 tabindex="-1" id="perfume">Духи</h2>
+          <div class="bottle">
+            <img src="art/perfume.webp" width="181" height="724" alt="Флакон духов La Maison de la Vanille, Nuit à Salzbourg">
+            <output id="volume" hidden>100 мл</output>
+          </div>
+          <p>Nuit à Salzbourg<br><i>Vanille Tabac</i></p>
+        </section>
+        <section class="gift" hidden>
+          <h2 tabindex="-1" id="room">Румбокс</h2>
+          <img class="room" src="art/room.webp" alt="Румбокс с уютной гостиной Гриффиндора, камином и 46 наклейками" width="750" height="1000">
+          <p>Давай соберём его вместе?<br>Заварим чай и включим «Гарри&nbsp;Поттера».</p>
+        </section>
+        <section class="gift" hidden>
+          <h2 tabindex="-1" id="smile">Улыбочка</h2>
+          <div class="snapshot">
+            <svg class="camera" viewBox="0 0 170 140" aria-hidden="true" stroke="#1b3347" stroke-width="3.5" stroke-linejoin="round">
+              <g transform="rotate(-7 85 70)">
+                <rect x="28" y="29" width="24" height="16" rx="4" fill="#d23e2c"/>
+                <path d="M47 48L64 22h42l16 26" fill="#f3cd83"/>
+                <rect x="15" y="40" width="140" height="85" rx="12" fill="#f6ce8b"/>
+                <path d="M15 61h140v45H15z" fill="#be3928"/>
+                <rect x="119" y="47" width="22" height="9" rx="2" fill="#fff9dd"/>
+                <circle cx="85" cy="82" r="36" fill="#fff3cd"/>
+                <circle cx="85" cy="82" r="28" fill="#18374e"/>
+                <path d="M85 99C45 70 80 59 85 76C96 57 120 74 85 99" stroke="none" fill="#f05a40"/>
+              </g>
+              <path d="M132 20l5-12m5 17 13-9m-8 17 15-2" stroke="#b33822" stroke-linecap="round"/>
+            </svg>
+            <div class="drawing selfie" role="img" aria-label="Улыбающиеся котики делают новогоднее селфи" hidden></div>
+          </div>
+          <p id="caption" aria-live="polite">А теперь улыбнись! Посмотрим, как мы получились в той самой вселенной.</p>
+        </section>
+        <nav aria-label="Подарки">
+          <button id="prev" aria-label="Назад">←</button>
+          <button id="next" class="ink"></button>
+        </nav>
+      </section>
     </article>
+    <div id="burst" aria-hidden="true"></div>
   </dialog>
 </body>
 </html>
+

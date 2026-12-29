@@ -1,12 +1,85 @@
 const letter = document.querySelector("dialog");
-document.querySelector("#open").addEventListener("click", () => {
-  letter.showModal();
+const get = id => document.getElementById(id);
+const gifts = [...letter.querySelectorAll(".gift")];
+const next = get("next");
+let current = 0;
+let smiling = false;
+function showPage(index) {
+  current = index;
+  const gift = gifts[index-1];
+  get("burst").replaceChildren();
+  get("message").hidden = !!index;
+  get("parcel").hidden = !index;
+  letter.querySelector("article").classList.toggle("parcels", !!index);
+  gifts.forEach(page => page.hidden = page !== gift);
+  if (index) {
+    letter.querySelector(".count").textContent = "Подарок " + index + " из " + gifts.length;
+    updateButton();
+  }
+  const heading = gift ? gift.querySelector("h2") : get("dear");
+  letter.setAttribute("aria-labelledby", heading.id);
+  heading.focus({preventScroll:true});
   letter.scrollTop = 0;
-});
-document.querySelector("#close").addEventListener("click", () => letter.close());
+}
+function updateButton() {
+  const surprise = current === 4 && get("volume").hidden;
+  const selfie = current === 6 && !smiling;
+  next.classList.toggle("action", surprise || selfie);
+  next.textContent = surprise ? "Что?" : selfie ? "Сы-ы-ыр!" :
+    current === 6 ? "К открытке ♡" : "Дальше →";
+}
+function burst() {
+  const layer = get("burst");
+  layer.replaceChildren();
+  const reactions = ["😲","😳","😮","🤯","😱","😧"];
+  const count = still.matches ? 14 : 42;
+  for(let i=0;i<count;i++){
+    const emoji = document.createElement("span");
+    emoji.textContent = reactions[i%reactions.length];
+    const x = (i%2===0 ? 1 : 78)+Math.random()*11;
+    emoji.style.setProperty("--left",x+"%");
+    emoji.style.setProperty("--top",(12+Math.random()*74)+"%");
+    emoji.style.setProperty("--size",(20+Math.random()*17)+"px");
+    emoji.style.setProperty("--angle",(Math.random()*100-50)+"deg");
+    emoji.style.setProperty("--delay",Math.random()*.55+"s");
+    if (still.matches) emoji.style.opacity = "1";
+    layer.append(emoji);
+    setTimeout(()=>emoji.remove(),3000);
+  }
+}
+function takePhoto(){
+  smiling = true;
+
+  letter.querySelector(".camera").setAttribute("hidden","");
+  letter.querySelector(".selfie").hidden = false;
+  get("caption").textContent = "Вот мы и нашлись. А твоя улыбка в этой вселенной всё равно моя любимая.";
+  updateButton();
+}
+get("open").onclick = () => {
+  get("volume").hidden = true;
+  smiling = false;
+  letter.querySelector(".camera").removeAttribute("hidden");
+  letter.querySelector(".selfie").hidden = true;
+  get("caption").textContent = originalCaption;
+  letter.showModal();
+  showPage(0);
+};
+const originalCaption = get("caption").textContent;
+get("close").onclick = () => letter.close();
 letter.addEventListener("click", event => {
   if (event.target === letter) letter.close();
 });
+get("start").onclick = () => showPage(1);
+get("prev").onclick = () => showPage(current - 1);
+next.onclick = () => {
+  if(current === 4 && get("volume").hidden){
+    get("volume").hidden = false;
+    burst();
+    updateButton();
+  } else if(current === 6 && !smiling) takePhoto();
+  else if(current === gifts.length) letter.close();
+  else showPage(current + 1);
+};
 
 // Snow drifts at the same speed on screens with different refresh rates.
 const canvas = document.querySelector("canvas");
@@ -54,3 +127,5 @@ window.addEventListener("resize", refresh);
 document.addEventListener("visibilitychange", refresh);
 still.addEventListener("change", refresh);
 refresh();
+
+

@@ -57,8 +57,6 @@ article{background:linear-gradient(115deg,#fff8e9,#f9ecd4);padding:clamp(24px,6v
 .stamp{position:absolute;right:49px;top:26px;width:27%;transform:rotate(12deg);color:#a53627;opacity:.76}
 h2{font-size:clamp(42px,11vw,64px);line-height:1.22;color:var(--red);margin-top:10px;transform:rotate(-3deg)}
 article p{font-size:clamp(17px,4.6vw,21px);line-height:1.48;margin:1em 0;text-wrap:pretty}
-.sign{font-size:clamp(35px,8.9vw,47px);color:var(--red);text-align:right;transform:rotate(-4deg);margin:24px 0 0}
-.sign svg{vertical-align:middle;width:.76em}
 @media(prefers-reduced-motion:no-preference){
   dialog[open]{animation:unfold .48s cubic-bezier(.15,.83,.3,1)}
   dialog[open]::backdrop{animation:dim .32s ease-out}
@@ -68,10 +66,70 @@ article p{font-size:clamp(17px,4.6vw,21px);line-height:1.48;margin:1em 0;text-wr
 @media(max-height:650px) and (max-width:380px){
   article{padding:15px 18px 17px}
   article p{font-size:16px;line-height:1.35;margin:.75em 0}
-  .sign{margin-top:13px;font-size:33px}
   .stamp{top:19px;right:43px;width:24%}
 }
 @media(min-height:600px) and (max-aspect-ratio:4/5){
   main{height:100dvh}
+}
+
+[hidden]{display:none!important}
+h2:focus{outline:none}
+dialog button:focus-visible{outline:2px solid #92401e;outline-offset:3px}
+#message p{line-height:1.41;margin:.82em 0}
+#message h2{font-size:clamp(39px,10.6vw,58px)}
+.ink{font:italic 600 clamp(17px,4.7vw,21px)/1.22 Georgia,"Times New Roman",serif;color:#ac3121;min-height:44px;padding:3px 0;gap:8px;transition:color .2s}
+.ink:hover{color:#7d2314}
+
+#start{display:block;margin:8px auto 0;text-wrap:balance;font-size:clamp(15px,4.2vw,20px)}
+article.parcels{padding:24px clamp(18px,5vw,36px) 15px}
+#parcel{text-align:center}
+.count{font:600 11px/1.5 Arial,sans-serif;letter-spacing:.21em;color:#99402c;text-transform:uppercase}
+.count:before,.count:after{content:"✦";margin:0 10px;color:#b27635}
+.gift h2{font-size:clamp(42px,min(12vw,7.4svh),64px);line-height:1.1;margin:24px 0 14px}
+#love{font-size:clamp(30px,min(9.8vw,6svh),48px);line-height:1.06}
+.gift p{font-size:clamp(16px,min(4.7vw,2.7svh),20px);line-height:1.33;margin:16px auto 20px;max-width:31ch;text-wrap:balance}
+.drawing,.snapshot{width:min(100%,36svh,310px);aspect-ratio:1;margin:auto}
+.drawing{background:url(art/kittens.webp) 0 0/200% 200% no-repeat;mix-blend-mode:multiply}
+.infinity{margin-block:-5%}
+.hugs{background-position:100% 0}
+.kiss{background-position:0 100%}
+.selfie{background-position:100% 100%;width:100%}
+.bottle,.room{height:clamp(172px,36svh,335px);margin:20px auto}
+.bottle{position:relative}
+.bottle img{height:100%;width:auto;mix-blend-mode:multiply;transform:rotate(6deg)}
+#volume{position:absolute;left:57%;top:12%;display:grid;place-items:center;transform:rotate(10deg);color:#fff3ce;background:#ba3522;font:bold clamp(19px,5.4vw,25px) Arial,sans-serif;width:4.85em;aspect-ratio:1;border-radius:50%;outline:1px dashed #ffda92;outline-offset:-6px;box-shadow:0 3px 6px #55230735}
+.room,.snapshot{display:block;width:auto;border:6px solid #fffdf6;box-shadow:0 2px 6px #4c241e38;transform:rotate(-2deg)}
+.snapshot{background:#fffcf4;display:grid;place-items:center;width:min(95%,32svh,270px);border-bottom-width:20px;margin-block:22px}
+.camera{width:63%}
+nav{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed #b47e5f99;padding-top:10px;gap:10px}
+#prev{font:27px Georgia,serif;color:#883a29;width:46px;height:46px}
+#next.action{border-radius:5px;color:#fff4db;background:#b73422;padding:0 24px;min-width:126px;outline:1px dashed #ffd385aa;outline-offset:-5px}
+#next.action:focus-visible{box-shadow:0 0 0 3px #19344a}
+#burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#burst span{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:var(--size);position:absolute;left:var(--left);top:var(--top);opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .gift{animation:appear .32s ease-out}
+ #burst span{animation:pop 2.2s ease-out var(--delay)}
+ #volume{animation:seal .55s cubic-bezier(.15,1.5,.4,1)}
+ .selfie{animation:develop 1.5s ease-out}
+ @keyframes appear{from{transform:translateY(8px);opacity:0}}
+ @keyframes pop{0%{opacity:0;transform:scale(.3)}15%,70%{opacity:1}100%{opacity:0;transform:translateY(-110px) rotate(var(--angle)) scale(1.3)}}
+ @keyframes seal{from{transform:scale(2) rotate(-17deg);opacity:0}}
+ @keyframes develop{from{filter:brightness(6) grayscale(1);opacity:.2}to{filter:none;opacity:1}}
+}
+@media(max-height:700px){
+ article.parcels{padding:15px 17px 9px}
+ .gift h2{margin:14px 0 8px;font-size:38px}
+ .gift p{margin:11px auto;line-height:1.22}
+ #message p{font-size:16px;line-height:1.28;margin:.68em 0}
+ #message h2{margin-top:7px}
+ nav{padding-top:5px}
+ .drawing:not(.selfie){width:min(31svh,100%)}
+ .bottle,.room{height:30svh;margin:13px auto}
+}
+@media(max-width:350px){
+ #start{font-size:16px}
+ #message p{font-size:15px}
+ #volume{font-size:18px}
 }
 
